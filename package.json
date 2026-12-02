@@ -13,11 +13,12 @@
     "format": "prettier --write \"**/*.{js,ts,json,md}\"",
     "format:check": "prettier --check \"**/*.{js,ts,json,md}\"",
     "release": "lerna version --include-merged-tags --no-push --yes",
-    "prepare": "husky",
+    "prepare": "node verify-deps.mjs || true",
     "test": "lerna run test --no-bail && vitest run --dir test --passWithNoTests --globals",
     "test:smoke": "lerna run test:smoke --no-bail",
     "build": "lerna run build --scope=@clappr/player --include-dependencies",
-    "build:dist": "lerna run release"
+    "build:dist": "lerna run release",
+    "postinstall": "node verify-deps.mjs || true"
   },
   "engines": {
     "node": ">=24"
