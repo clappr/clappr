@@ -924,6 +924,26 @@ describe('HlsjsPlayback', () => {
       expect(callback.mock.calls[0][0]).toEqual({ start: 0, current: 10, total: 120 })
     })
 
+    test('selects the range containing currentTime using the raw range boundaries', () => {
+      const { playback, callback } = setupProgress({
+        firstRanges: [
+          [0, 10],
+          [20, 30]
+        ],
+        currentTime: 27,
+        playableRegionStartTime: 5
+      })
+
+      playback._onProgress()
+
+      const [progress, buffered] = callback.mock.calls[0]
+      expect(buffered).toEqual([
+        { start: 0, end: 5 },
+        { start: 15, end: 25 }
+      ])
+      expect(progress).toEqual({ start: 15, current: 25, total: 120 })
+    })
+
     test('does not trigger PLAYBACK_PROGRESS without buffered ranges', () => {
       const { playback, callback } = setupProgress({ firstRanges: [] })
 

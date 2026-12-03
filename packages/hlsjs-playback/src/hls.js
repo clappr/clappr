@@ -546,6 +546,7 @@ export default class HlsjsPlayback extends HTML5Video {
     if (!ranges.length) return
     let buffered = []
     let bufferedPos = 0
+    const currentTime = this.el.currentTime
     for (let i = 0; i < ranges.length; i++) {
       buffered = [
         ...buffered,
@@ -555,7 +556,9 @@ export default class HlsjsPlayback extends HTML5Video {
           end: Math.max(0, ranges.end(i) - this._playableRegionStartTime)
         }
       ]
-      if (this.el.currentTime >= buffered[i].start && this.el.currentTime <= buffered[i].end) {
+      // the ranges above are shifted to the player timeline, but currentTime is a raw
+      // media element time, so compare it against the raw range to pick the right one
+      if (currentTime >= ranges.start(i) && currentTime <= ranges.end(i)) {
         bufferedPos = i
       }
     }
